@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paradeal"
+version = "1.0.0"
+description = "ParaDeAl: Parallel Descent Algorithms for Sparse Statistics. Solves L0-constrained linear regression with L1/L2 penalties, and the elastic net, for whole hyperparameter grids at once on a GPU."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Adam Deng" }, { name = "Rahul Mazumder" }]
+keywords = ["sparse regression", "best subset selection", "L0", "elastic net", "GPU", "PyTorch"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = ["torch>=2.0", "numpy>=1.22"]
+
+[project.optional-dependencies]
+scipy = ["scipy>=1.8"]          # SparseCoef.to_scipy()
+test = ["pytest>=7", "scikit-learn>=1.1", "scipy>=1.8"]
+# Scripts in experiments/ (the R packages L0Learn and glmnet are installed separately; see
+# experiments/sec5_real_data/README.md).
+experiments = ["scikit-learn>=1.1", "skglm==0.3.1", "scipy>=1.8", "pandas>=1.4", "matplotlib>=3.5"]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2611.03529"
+# PLACEHOLDER: repository URL to be added by the authors before release.
+# Repository = "<repository URL>"
+
+[tool.setuptools.packages.find]
+include = ["paradeal*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
