@@ -1,6 +1,6 @@
 # Experiments
 
-Scripts that compute the experimental tables and figures of the main text of the paper, Deng and Mazumder, **ParaDeAl: Parallel Descent Algorithms for Sparse Statistics** ([arXiv:2611.03529](https://arxiv.org/abs/2611.03529)). Each folder has a README with the commands, a `--quick` version that runs in minutes, and a Slurm template.
+Scripts that compute the experimental tables and figures of the main text of the paper, Deng and Mazumder, **ParaDeAl: Parallel Descent Algorithms for Sparse Regression** ([arXiv:2611.03529](https://arxiv.org/abs/2611.03529)). Each folder has a README with the commands, a `--quick` version that runs in minutes, and a Slurm template.
 
 | folder | what it computes | in the paper |
 |---|---|---|
