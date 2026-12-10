@@ -1,6 +1,6 @@
 # ParaDeAl API
 
-ParaDeAl implements the method of the paper ([arXiv:2611.03529](https://arxiv.org/abs/2611.03529)), Deng and Mazumder, **ParaDeAl: Parallel Descent Algorithms for Sparse Statistics**. It solves
+ParaDeAl implements the method of the paper ([arXiv:2611.03529](https://arxiv.org/abs/2611.03529)), Deng and Mazumder, **ParaDeAl: Parallel Descent Algorithms for Sparse Regression**. It solves
 
     min_b  ||y - X b||_2^2 + lambda1 ||b||_1 + lambda2 ||b||_2^2   subject to  ||b||_0 <= k
 
