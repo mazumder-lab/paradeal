@@ -1,7 +1,7 @@
-"""ParaDeAl: Parallel Descent Algorithms for Sparse Statistics.
+"""ParaDeAl: Parallel Descent Algorithms for Sparse Regression.
 
 Implementation of the method of the paper (arXiv:2611.03529, https://arxiv.org/abs/2611.03529),
-Deng and Mazumder, "ParaDeAl: Parallel Descent Algorithms for Sparse Statistics".
+Deng and Mazumder, "ParaDeAl: Parallel Descent Algorithms for Sparse Regression".
 
 Solves  min ||y - X b||^2 + lambda1 ||b||_1 + lambda2 ||b||_2^2  s.t. ||b||_0 <= k  for a whole
 grid (or list) of hyperparameter configurations at once, as batched tensors on a GPU.
