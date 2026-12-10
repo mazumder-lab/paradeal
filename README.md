@@ -1,8 +1,8 @@
-# ParaDeAl: Parallel Descent Algorithms for Sparse Statistics
+# ParaDeAl: Parallel Descent Algorithms for Sparse Regression
 
 ParaDeAl fits sparse linear regression models for a **whole grid of hyperparameters at once on a GPU**. Instead of solving one configuration after another, it stacks every configuration into one tensor and moves them all forward together.
 
-> Adam Deng and Rahul Mazumder. **ParaDeAl: Parallel Descent Algorithms for Sparse Statistics.** arXiv:2611.03529, 2026. [Paper](https://arxiv.org/abs/2611.03529) · [PDF](https://arxiv.org/pdf/2611.03529)
+> Adam Deng and Rahul Mazumder. **ParaDeAl: Parallel Descent Algorithms for Sparse Regression.** arXiv:2611.03529, 2026. [Paper](https://arxiv.org/abs/2611.03529) · [PDF](https://arxiv.org/pdf/2611.03529)
 
 It solves
 
@@ -43,7 +43,7 @@ for every configuration `(k, λ1, λ2, step size η, starting point β₀)` you 
 ## Install
 
 ```bash
-git clone <this repository> paradeal && cd paradeal
+git clone https://github.com/mazumder-lab/paradeal.git && cd paradeal
 pip install -e .              # needs Python ≥ 3.9, PyTorch ≥ 2.0 (with CUDA for GPU use), NumPy
 pip install -e ".[test]"      # optional: pytest, scipy, and scikit-learn for the tests
 ```
@@ -182,7 +182,7 @@ ParaDeAl is released under the [MIT License](LICENSE).
 
 ```bibtex
 @article{deng2026paradeal,
-  title   = {{ParaDeAl}: Parallel Descent Algorithms for Sparse Statistics},
+  title   = {{ParaDeAl}: Parallel Descent Algorithms for Sparse Regression},
   author  = {Deng, Adam and Mazumder, Rahul},
   journal = {arXiv preprint arXiv:2611.03529},
   year    = {2026}

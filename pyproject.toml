@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "paradeal"
 version = "1.0.0"
-description = "ParaDeAl: Parallel Descent Algorithms for Sparse Statistics. Solves L0-constrained linear regression with L1/L2 penalties, and the elastic net, for whole hyperparameter grids at once on a GPU."
+description = "ParaDeAl: Parallel Descent Algorithms for Sparse Regression. Solves L0-constrained linear regression with L1/L2 penalties, and the elastic net, for whole hyperparameter grids at once on a GPU."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
@@ -29,8 +29,7 @@ experiments = ["scikit-learn>=1.1", "skglm==0.3.1", "scipy>=1.8", "pandas>=1.4",
 
 [project.urls]
 Paper = "https://arxiv.org/abs/2611.03529"
-# PLACEHOLDER: repository URL to be added by the authors before release.
-# Repository = "<repository URL>"
+Repository = "https://github.com/mazumder-lab/paradeal"
 
 [tool.setuptools.packages.find]
 include = ["paradeal*"]
