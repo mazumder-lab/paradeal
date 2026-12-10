@@ -2,7 +2,8 @@
 
 L0Learn's objective (top) and test error (bottom) divided by those of ParaDeAl with pair swaps
 (blue) or without them (orange), by support size k (lines; solid L0+L1, dashed L0+L2), and over
-all configurations (bars). With --table soft, the same figure for Table 15.
+all configurations (bars; the k > 100 bin weighted as one average bin, as in make_tables.py).
+With --table soft, the same figure for Table 15.
 
     python make_figure.py [--table hard|soft] [--out results/tables/res_hard_by_k.png]
 

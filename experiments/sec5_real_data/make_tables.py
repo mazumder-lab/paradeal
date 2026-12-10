@@ -5,10 +5,16 @@
 
 Reads results/scores/*.csv (score.py), results/paradeal/*.json and results/competitors/*.json.
 Panel (a): runtime per grid (median of the ParaDeAl trials; competitor runtime with its speedup
-competitor / ParaDeAl in parentheses) and the mean over all pooled configurations of the three
+competitor / ParaDeAl in parentheses) and the mean over the pooled configurations of the three
 grids of competitor / ParaDeAl for the optimization objective and the clipped test error. The
 "ParaDeAl (no swaps)" row divides L0Learn's values by those of ParaDeAl without pair swaps.
 Panel (b): the same ratios in the L0 modes by support size k (1-5, 6-20, 21-50, 51-100, >100).
+
+In the L0 modes, the overall ratios (panel (a) and the "All" column of panel (b)) give the
+configurations with k > 100 the combined weight of one average bin, where the average is taken
+over the four bins with k <= 100. Supports larger than 100 make up a large share of the 100x100
+grids and would otherwise dominate the average. The per-bin ratios and the configuration counts
+are not reweighted. The L1+L2 mode has no k, so its ratios are plain means.
 
 Prints the rows in the paper's layout and writes results/tables/res_<table>.{md,json}; the JSON
 is what make_figure.py plots.
@@ -65,6 +71,24 @@ def ratios(df, comp, ref, mask=None):
     return {"obj": float(o[m].mean()), "test": float(t[m].mean()), "n": int(m.sum())}
 
 
+def balanced_ratios(df, comp, ref):
+    """Overall ratios with the k > 100 bin weighted as one average bin (see the module docstring).
+    "n" is the actual number of configurations."""
+    if df is None:
+        return None
+    parts = [ratios(df, comp, ref, (df["k"] >= lo) & (df["k"] <= hi)) for _, lo, hi in BINS]
+    low, big = parts[:4], parts[4]
+    n_low = [p["n"] if p else 0 for p in low]
+    if sum(n_low) == 0 and big is None:
+        return None
+    weights = [n for n in n_low] + [sum(n_low) / 4 if big else 0.0]
+    vals = [p for p in low] + [big]
+    den = sum(w for w, v in zip(weights, vals) if v)
+    out = {c: sum(w * v[c] for w, v in zip(weights, vals) if v) / den for c in ("obj", "test")}
+    out["n"] = sum(n_low) + (big["n"] if big else 0)
+    return out
+
+
 def dataset_block(ds, grids):
     """Every number of one dataset's block of the table."""
     out = {"dataset": ds, "grids": list(grids), "rows": [], "by_k": {}}
@@ -77,16 +101,17 @@ def dataset_block(ds, grids):
             {"mode": mode, "method": "ParaDeAl (pair swaps)", "runtime": sw, "speedup": None,
              "ratios": {"obj": 1.0, "test": 1.0} if df is not None and "swap_obj" in df else None},
             {"mode": mode, "method": "ParaDeAl (no swaps)", "runtime": ns, "speedup": None,
-             "ratios": ratios(df, "L0Learn", "noswap")},
+             "ratios": balanced_ratios(df, "L0Learn", "noswap")},
             {"mode": mode, "method": "L0Learn (CPU)", "runtime": cr,
              "speedup": {G: (cr[G] / sw[G] if cr[G] and sw[G] else None) for G in grids},
-             "ratios": ratios(df, "L0Learn", "swap")}]
+             "ratios": balanced_ratios(df, "L0Learn", "swap")}]
         if df is not None:
             bk = {}
             for v, name in (("swap", "ParaDeAl"), ("noswap", "No pair swaps")):
                 cells = {}
-                for b, lo, hi in BINS + [("All", 1, 10**9)]:
+                for b, lo, hi in BINS:
                     cells[b] = ratios(df, "L0Learn", v, (df["k"] >= lo) & (df["k"] <= hi))
+                cells["All"] = balanced_ratios(df, "L0Learn", v)
                 bk[name] = cells
             bk["Configurations"] = {b: int(((df["k"] >= lo) & (df["k"] <= hi)).sum()) for b, lo, hi in BINS + [("All", 1, 10**9)]}
             out["by_k"][mode] = bk

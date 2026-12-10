@@ -25,6 +25,8 @@ python experiments/sec5_real_data/make_tables.py
 python experiments/sec5_real_data/make_figure.py --table hard
 ```
 
+In the L0 modes, the overall accuracy ratios (panel (a) and the "All" column) give the configurations with k > 100 the combined weight of one average support-size bin, as in the paper, so that the large supports of the 100 x 100 grids do not dominate the average.
+
 For a small version (Air Quality, 10 x 10 grid, every mode), run the two competitor commands above for each mode and library, then `run_paradeal.py --quick`, `score.py --quick`, `make_tables.py --quick`, and `make_figure.py --table res_quick`.
 
 **Software.** Install the R packages (R 4.4.0, L0Learn 2.1.0, glmnet 5.0) with `R_LIBS_USER=<dir> Rscript experiments/sec5_real_data/competitors/install_R_packages.R`. The paper used scikit-learn 1.2.2 and skglm 0.3.1; install skglm with `pip install --no-deps skglm==0.3.1`.
